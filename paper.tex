@@ -1,0 +1,353 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.01in,top=1.02in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,booktabs,fancyhdr}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Minimum-volume bounding box hierarchies on tetrahedral fans) /Author (dIHlHIb)}
+\definecolor{ink}{RGB}{22,45,66}
+\definecolor{teal}{RGB}{0,103,101}
+\definecolor{muted}{RGB}{68,86,102}
+\definecolor{frost}{RGB}{233,245,244}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{muted}{Minimum-volume bounding box hierarchies}}
+\fancyhead[R]{\small\textcolor{teal}{dIHlHIb}}
+\fancyfoot[C]{\small\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\parthead}[2]{{\large\bfseries\color{teal}#1\quad\color{ink}#2\par}\smallskip}
+\newcommand{\lead}[1]{\textcolor{teal}{\bfseries #1.}\enspace}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{frost}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\done}{\hfill\(\square\)}
+\begin{document}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{teal} COMPUTATIONAL GEOMETRY \hfill RESEARCH NOTE\par}
+\vspace{5pt}
+{\LARGE\bfseries\color{ink} Minimum-volume bounding box hierarchies\\[3pt]
+on tetrahedral fans\par}
+{\large dIHlHIb\par}
+\vspace{3pt}{\color{teal}\hrule height .85pt}\vspace{7pt}
+
+\lead{Question}Given a polyhedron with a specified tetrahedralization, can we find a
+binary grouping of the cells in polynomial time that minimizes total bounding box
+volume? This is Problem \textsc{BoundingVolumeHierarchy} of [1, pp.~20--22].
+Each cell labels one leaf. A node $v$ pays the volume of the smallest axis-aligned
+box $B_v$ containing all its descendant cells. We charge the root and all leaves.
+The two child sets partition the cell labels. There is no prescribed order or
+requirement that a group be connected through facets.
+
+\callout{\textbf{Theorem 1.} Deciding whether some rooted full binary tree satisfies
+$\sum_v\vol(B_v)\le B$ is strongly NP-complete. This holds for integer vertices
+and an integer budget even for a pyramid over a simple polygon. Every tetrahedron
+contains the same edge, every mesh vertex is a corner of the solid, and all node
+boxes have the same lower corner and height.}
+
+It follows that a polynomial-time exact optimizer would imply $\mathrm{P}=\mathrm{NP}$.
+The base triangulation gives the same hardness for the two-dimensional area
+question of [1, Fig.~10].
+
+\begin{center}
+\setlength{\unitlength}{1bp}
+\begin{picture}(438,126)
+\put(0,0){\pdfliteral{q 1 J 1 j
+.78 .83 .85 RG .55 w
+32 16 m 128 16 l 32 64 m 128 64 l 32 112 m 128 112 l
+32 16 m 32 112 l 80 16 m 80 112 l 128 16 m 128 112 l S
+.0 .405 .395 RG 2.2 w
+32 16 m 128 16 l 128 112 l 80 16 m 80 64 l S
+.0 .405 .395 rg
+60 16 m 52 20 l 52 12 l h f 110 16 m 102 20 l 102 12 l h f
+80 46 m 76 38 l 84 38 l h f 128 85 m 124 77 l 132 77 l h f
+.085 .18 .26 rg
+29 13 6 6 re 77 61 6 6 re 125 13 6 6 re 125 109 6 6 re f
+.66 .73 .77 RG .65 w 174 66 m 213 66 l S
+.36 .47 .51 rg 214 66 m 207 69 l 207 63 l h f
+.81 .90 .95 rg
+248 15 m 282 15 l 412 37 l 287 27 l h f
+248 15 m 281 36 l 357 101 l 266 43 l h f
+.70 .87 .83 rg
+248 15 m 287 27 l 389 72 l 281 36 l h f
+248 15 m 266 43 l 279 117 l 248 50 l h f
+.085 .18 .26 RG .9 w
+248 15 m 282 15 l 412 37 l 287 27 l 389 72 l 281 36 l 357 101 l 266 43 l 279 117 l 248 50 l h S
+.0 .40 .40 RG .65 w
+248 15 m 412 37 l 248 15 m 287 27 l 248 15 m 389 72 l 248 15 m 281 36 l
+248 15 m 357 101 l 248 15 m 266 43 l 248 15 m 279 117 l S
+.085 .18 .26 rg 246 13 4 4 re 410 35 4 4 re 387 70 4 4 re 355 99 4 4 re 277 115 4 4 re f Q}}
+\put(15,9){\small $A$}\put(64,63){\small $B$}\put(136,13){\small $C$}\put(136,109){\small $D$}
+\put(234,7){\small $O$}\put(417,36){\small $t_D$}\put(394,71){\small $t_B$}
+\put(363,100){\small $t_A$}\put(285,114){\small $t_C$}
+\put(279,2){\small $q_0$}\put(232,50){\small $q_4$}
+\end{picture}
+\end{center}
+{\small\color{muted}\textbf{Figure 1.} The network at left reaches four terminals in five unit steps.
+At right each terminal supplies a long tip shared by two triangles. Lifting a
+second copy of $O$ above the page gives the apex. The angles and short rays are
+exaggerated. Section 5 gives the exact example.\par}
+
+\lead{Proof strategy}A branch shared by several paths saves length.
+Summing these savings over the branch points gives an additive tree objective.
+Complementing the terminal coordinates turns the objective into the leading
+variable term in a product of two box widths. A fan realizes two copies of
+each box. We account for those copies even when they lie in different subtrees.
+
+\lead{Point queries}For a point drawn uniformly from the root box, test the root
+and both children of each containing internal box. With no early exits, the
+expected test count is $1+2\sum_{v\in\intr T}\vol(B_v)/\vol(B_{\rm root})$.
+Indeed, containment implies containment in every ancestor. The root volume
+and leaf costs are fixed.
+
+\newpage
+\parthead{2}{The branching identity}
+
+Use the following known strongly NP-complete problem (rectilinear Steiner arborescence) [2, Thm.~2.8].
+Given distinct nonnegative integer points $p_i=(x_i,y_i)$, $1\le i\le n$, and
+an integer $K$, can a directed tree of eastward and northward segments from
+the origin reach all $p_i$ with total length at most $K$? A terminal may be
+internal or at the origin. Additional branching points are allowed. The hard
+instances lie on a grid polynomial in $n$ [3, Sec.~2]. Take $n\ge1$.
+
+Let $L$ be the minimum length and $S=\sum_i(x_i+y_i)$. We may restrict to
+$0\le K\le S$. Negative budgets fail, and separate monotone paths of total
+length $S$ can be pruned to a tree. Write $\intr T$ for the internal nodes of a full binary tree $T$ whose
+leaves are the terminal labels. For each node $v$ with descendant labels $D_v$
+(including itself at a leaf), put
+\[
+ a_v=\min_{i\in D_v}x_i,\qquad b_v=\min_{i\in D_v}y_i,\qquad
+ h_v=a_v+b_v,\qquad
+ \ell(T)=S-\sum_{v\in\intr T}h_v .
+\]
+The two minima can come from different terminals. The placement rule for
+a fixed binary topology appears in [4, Prop.~3.1]. We give the two comparisons
+because embedded segments may cross or coincide.
+
+\callout{\textbf{Lemma 2.} $L=\min_T\ell(T)$. In particular there is an optimal network
+on the integer lattice.}
+
+\lead{From an arbitrary tree}Put each node at $(a_v,b_v)$. Draw a stem from
+the origin to the root, then each parent-to-child edge, moving east and then
+north. No coordinate decreases. Counting with multiplicity gives
+\[
+ h_{\rm root}+\sum_{v\to w}(h_w-h_v)
+ =\sum_{v\in T}h_v-2\sum_{v\in\intr T}h_v=\ell(T).
+\]
+Take the union, splitting at crossings, terminals, endpoints and ends of
+overlaps. Ignore zero segments. Every vertex is reachable. Keep any one
+incoming edge per nonorigin vertex. Following predecessors strictly decreases
+the coordinate sum and must end at the origin. Delete any branches with no
+terminals. All vertices lie on the integer lattice and $L\le\ell(T)$.
+
+\lead{From a network}Prune unused branches. Give each internal terminal a
+new labeled leaf on a zero-length edge. Resolve a branching with more than two
+children by colocated binary branchings. Suppress unary vertices, keeping the
+initial path from the origin as a stem. These operations describe an abstract
+tree and preserve the length because every path is monotone.
+
+Let $s_v$ be the coordinate sum at a resulting branch. The same cancellation
+expresses the length as $S-\sum_{v\in\intr T}s_v$. Each branch lies weakly
+southwest of every terminal below it, so $s_v\le h_v$. Consequently $\ell(T)$
+is at most the network length. This includes a singleton with only a stem,
+possibly of length zero. The finite minimum over trees proves the claim.\done
+
+\lead{A direct consequence}For intervals $[x_i-R,R-y_i]$ with $R$ larger than
+every coordinate, the sum of internal enclosing spans is
+$2R(n-1)-S+\ell(T)$. Hardness of that unrestricted interval problem follows
+immediately. Box products and face-to-face meshes require further steps.
+
+\newpage
+\parthead{3}{A fan with two cells per terminal}
+
+Set $U=\max_i\max(x_i,y_i)$ and define a tip for each terminal by
+\[
+ M=(n+1)(2U+1)^2+4,\qquad
+ t_i=(M-2x_i,\ M-1-2y_i).
+\]
+Each tip coordinate exceeds one. To see why the unit offset matters,
+write $u_i=2x_i$ and $w_i=1+2y_i$. The signed determinant is
+\[
+ \det(t_i,t_j)
+ =M\big[(w_i-u_i)-(w_j-u_j)\big]+u_iw_j-u_jw_i .
+\]
+The two products in the last difference both lie in $[0,2U(2U+1)]$.
+Hence a nonzero integer in brackets determines the sign. If the bracket
+vanishes, let $d=w_i-u_i=w_j-u_j$. The remaining difference is
+$d(u_i-u_j)$, nonzero because $d$ is odd and distinct terminals with the
+same offset have distinct $u$ values. Even terminals on a common diagonal
+give different rays.
+
+\lead{A triangulated disk}Sort the tips counterclockwise, carrying the
+terminal labels with them. Between successive tips place short separators
+\[
+ q_0=(1,0),\qquad q_i=\frac{t_i+t_{i+1}}{2M}\quad(1\le i<n),
+ \qquad q_n=(0,1).
+\]
+Every separator lies in the unit square. Each intermediate separator points
+strictly between its two neighbors because it is a positive combination of
+their vectors. In the plane $z=0$, join $O=(0,0,0)$ to each consecutive pair
+in the chain $q_0,t_1,q_1,\ldots,t_n,q_n$.
+
+The directed area of each triangle is positive. Except for its endpoints,
+each nonradial side lies strictly inside its own angular sector.
+Closing the chain through $O$ gives a simple polygon tiled by the triangles.
+Every tip is farther in both coordinates than either neighbor and every
+interior separator is nearer in both. No such vertex lies between its
+neighbors, and angular order rules out a reversal. Both ends and $O$ are
+corners by the two axis directions.
+
+\lead{A solid}Cone each triangle to $Z=(0,0,1)$. At height $z<1$ every
+horizontal section is its base scaled by $1-z$. Consecutive tetrahedra
+share a triangular face. All other pairs meet exactly on $OZ$. The
+union is a pyramid homeomorphic to a closed ball. Each tetrahedron has
+positive volume, with every vertex a corner of the pyramid.
+The two tetrahedra at tip $i$ have identical boxes
+\[
+ [0,M-2x_i]\times[0,M-1-2y_i]\times[0,1]
+ \quad\text{of volume }c_i=(M-2x_i)(M-1-2y_i).
+\]
+
+\lead{Lemma 3}Let $I(T)$ count internal volumes for one box per terminal.
+The minimum all-node cost on the cells is $3\sum_i c_i+\min_T I(T)$.
+
+Replace each leaf of $T$ by the two cells under one parent. The old internal
+boxes stay fixed and each triple of nodes pays $3c_i$. Conversely, in
+\emph{any} cell tree delete one designated copy per tip, one at a time.
+Promote the deleted leaf's sibling into the parent's place, even at the root. The leaf and
+parent cost at least $2c_i$ together. Every surviving box can only shrink.
+The resulting tree $T$ pays $\sum_i c_i+I(T)$. Thus the original cost was
+at least $3\sum_i c_i+I(T)$, without any assumption on siblings.\done
+
+\newpage
+\parthead{4}{An integer gap and an ordinary decision language}
+
+At any internal node of a single-copy tree, the tip maxima determine the
+box even if the labels are nonconsecutive in angular order. Its volume is
+\[
+ (M-2a_v)(M-1-2b_v)
+ =M(M-1)-2Mh_v+2a_v(1+2b_v).
+\]
+With $n-1$ internal nodes, Lemma 3 gives the optimum $V^*$ as
+\begin{align*}
+ C&=3\sum_i c_i+(n-1)M(M-1)-2MS,\\
+ V^*&=C+\min_T\{2M\ell(T)+E(T)\},\\
+ 0\le E(T)&=\sum_{v\in\intr T}2a_v(1+2b_v)
+       \le(n-1)2U(2U+1)=D<2M .
+\end{align*}
+
+\callout{\textbf{Threshold and decoder.}\quad
+$\displaystyle L\le K\ \Longleftrightarrow\ V^*\le C+2MK+D,
+\qquad L=\left\lfloor\frac{V^*-C}{2M}\right\rfloor.$}
+
+If $L\le K$, expand a tree attaining $L$ in Lemma 2 into pairs of cells.
+It costs at most the threshold. If $L>K$, every projected tree has integer
+$\ell(T)\ge K+1$. The per-tree lower bound of Lemma 3 then charges at least
+$C+2M(K+1)$ to every cell tree. In particular the argument permits ties.
+The residual can choose among trees of equal length, but can never reverse
+a strict length comparison between their pair expansions.
+
+\lead{Integer data}Use $F=2M$ and scale all three coordinates by $F$,
+multiplying the volume threshold by $F^3$. There are $2n$ cells and $2n+3$
+vertices. All coordinates become integers bounded by $2M^2$. As
+$K\le S\le 2nU$, the scaled threshold is $O(nM^5)$ in magnitude.
+Both bounds are polynomial in $n$ on the hard grid family. In general the
+determinant sorting and arithmetic use polynomially many bits.
+This proves strong hardness even with unary integer data.
+
+\lead{Input convention}Represent a solid by its nonempty mesh, with the
+union defining the solid. Require distinct full-dimensional tetrahedra with
+rational vertices and pairwise intersections empty or common proper faces.
+One can also require a connected union by checking the intersection graph.
+The reduction supplies even a ball. If a separate boundary is wanted, output
+the facets incident to exactly one cell.
+
+\lead{Verification}Reject malformed lists. Check affine independence by
+determinants. Intersect the eight closed facet half-spaces of each pair.
+Enumerate feasible intersections of triples of independent boundary planes.
+These are exactly the extreme points, including in lower-dimensional
+intersections, since active normals at a vertex span three dimensions.
+The intersection is bounded. It therefore suffices that all these points lie
+in the hull of the common vertices, taken as empty when there are none.
+The reverse containment is automatic. All tests use constant-dimensional
+rational arithmetic.
+
+On $N$ cells verify a full rooted tree on $2N-1$ nodes and a leaf bijection.
+Propagate coordinate extrema upward and compare the exact volume sum
+with the rational budget. Products have constant degree, and adding the
+terms needs at most the sum of their denominator bit lengths for the common
+denominator. This proves membership in NP and completes Theorem 1.\done
+
+\newpage
+\parthead{5}{Consequences and exact checks}
+\setlength{\parskip}{2pt}\setlength{\smallskipamount}{1.5pt}
+
+\lead{Area}Dropping the apex leaves a triangulated simple polygon with
+the same costs at unit height. Scaling the base by $F$ multiplies area
+by $F^2$.
+
+\lead{Surface area}With base dimensions $X,Y$ and unit height, half the
+surface area is $(X+1)(Y+1)-1$. Put $H=M+1$. In the expansion on page 4
+replace $M(M-1)$ by $H(H-1)-1$ and $2M$ by $2H$, using half-area for
+$c_i$ as well. The residual $E$ is unchanged and $D<2H$. The deletion
+argument works by monotonicity. Uniform scaling multiplies this new
+threshold by $F^2$. This also gives hardness for the surface area heuristic
+of [5, Eq.~1] with one primitive per leaf and a fixed positive traversal cost.
+Root normalization and leaf terms are fixed. For actual triangles one can
+use the lateral facets through $Z$ and consecutive chain vertices. Each has
+the same box as its tetrahedron.
+
+\lead{Example}Take $A=(0,0)$, $B=(1,1)$, $C=(2,0)$ and $D'=(2,2)$
+(the point labeled $D$ in Figure 1). A path to $D'$ costs four and cannot
+visit both incomparable points $B$ and $C$. Integrality and Figure 1 give
+$L=5$. Here $M=129$, $S=8$ and $D=60$. The tree $(A,(B,(C,D')))$
+has internal minima $(0,0),(1,0),(2,0)$ and residual six.
+
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Budget $K$ & Volume threshold & Minimum volume & Gap to threshold & Decision\\
+\midrule
+4 & 240,606 & 240,810 & $-204$ & No\\
+5 & 240,864 & 240,810 & $+54$ & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Reproduction}Run \texttt{python3 -B check.py}. The program enumerates
+subsets of lattice vertices, requiring a west or south predecessor at each
+selected nonorigin vertex. Choosing one per vertex yields a network of
+length one less than the set size. Lemma 2 proves this search exact.
+Separately, the program retains every labeled binary tree score from the
+scaled vertices, including ties. Nine of $135{,}135$ trees on the example
+attain the minimum. The least half surface area is $244{,}611$ before
+scaling. Across 133 inputs, all $620{,}469$ trees satisfy the deletion bound.
+
+\enlargethispage{.6\baselineskip}
+\lead{Scope and precedence}The graphics literature [5,6] treats hardness
+as a conjecture. Arbitrary set unions [7] can use private elements per set,
+whereas six extreme cells suffice to witness any box here. Rectangle
+packing [8] charges one partition into small buckets. A binary hierarchy
+also pays inside and above them. The proof gives no constant relative gap,
+bounded aspect ratio, or claim about variable leaf occupancy, replication
+or measured traversal time.
+
+{\footnotesize\raggedright
+\textcolor{teal}{\bfseries Sources}\par
+[1] M. Abrahamsen, D. Halperin. \emph{Ten Problems in Geobotics}. arXiv 2408.12657v2, Sec.~8 and Fig.~10.\\
+{}[2] W. Shi, C. Su. \emph{The Rectilinear Steiner Arborescence Problem Is NP-Complete}. SIAM Journal on Computing 35(3), 2005, 729--740. Thm.~2.8. DOI 10.1137/S0097539704371353.\\
+{}[3] O. Aichholzer, W. Mulzer, A. Pilz. \emph{Flip Distance Between Triangulations of a Simple Polygon is NP-Complete}. arXiv 1209.0579, Sec.~2.\\
+{}[4] J. Ma\ss berg. \emph{The Depth-Restricted Rectilinear Steiner Arborescence Problem is NP-complete}. arXiv 1508.06792, Prop.~3.1.\\
+{}[5] T. Karras, T. Aila. \emph{Fast Parallel Construction of High-Quality Bounding Volume Hierarchies}. HPG 2013, Secs.~2--3.\\
+{}[6] D. Meister, S. Ogaki, C. Benthin, M. J. Doyle, M. Guthe, J. Bittner. \emph{A Survey on Bounding Volume Hierarchies for Ray Tracing}. CGF 40(2), 2021, Sec.~10.\\
+{}[7] M. Ghosh, I. Gupta, S. Gupta, N. Kumar. \emph{Fast Compaction Algorithms for NoSQL Databases}. ICDCS 2015, Thm.~A.7.\\
+{}[8] D. Achakeev, B. Seeger, P. Widmayer. \emph{Sort-based Query-adaptive Loading of R-trees}. Technical report, Sec.~4, Thm.~1. Short version in CIKM 2012.\par}
+\vspace{2pt}
+{\footnotesize\color{muted}\textbf{Disclosure.} This work used AI heavily for the proof, review, programs and
+writing. There have been two independent AI reviews, and the first of them also
+revised the text. No human expert or journal has reviewed it.\par}
+\end{document}

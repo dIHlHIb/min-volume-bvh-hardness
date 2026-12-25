@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the research note when using the proof or the checker."
+type: software
+title: "Minimum-volume bounding box hierarchies on tetrahedral fans"
+authors:
+  - name: "dIHlHIb"
+version: "1.0.0"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Minimum-volume bounding box hierarchies on tetrahedral fans"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026
+  license: CC-BY-4.0
+  notes: "AI was used heavily. No human expert or journal has reviewed this work."
