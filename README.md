@@ -2,6 +2,8 @@
 
 **dIHlHIb** · [Paper](paper.pdf) · [TeX source](paper.tex) · [Citation](CITATION.cff)
 
+**Lean status.** Strong NP-completeness (Theorem 1) is **not** proved in Lean. Lean proves the finite objective reduction from a lattice network budget to the scaled volume threshold, with separators constrained only by coordinate bounds. Mesh validity, the passage from embedded networks to the lattice, polynomial encoding and hardness are not formalized. See [Lean proof of the finite reduction](#lean-proof-of-the-finite-reduction).
+
 ## Question and answer
 
 Problem BoundingVolumeHierarchy in [Ten Problems in Geobotics, version 2, pp. 20–22](https://arxiv.org/pdf/2408.12657v2#page=22), by Mikkel Abrahamsen and Dan Halperin, specifies a polyhedron together with a tetrahedralization. Can a polynomial-time algorithm find a rooted binary tree of minimum total axis-aligned bounding box volume? Each tetrahedron labels one leaf. Each node, including the root and every leaf, pays for the tight box around its descendant cells.
@@ -9,6 +11,10 @@ Problem BoundingVolumeHierarchy in [Ten Problems in Geobotics, version 2, pp. 20
 **The threshold problem is strongly NP-complete.** An exact polynomial-time optimizer would imply P = NP. This holds with integer vertices and budget, even in a pyramid whose tetrahedra share an edge. Every node box has the same lower corner and height. Dropping the apex gives the planar area result. Omitting leaves subtracts a computable constant from the threshold.
 
 The proof turns shared path lengths in a directed network into sums of coordinate minima. A large integer separates consecutive lengths even after multiplying two box dimensions. Each tip of a triangulated fan produces two cells with equal boxes. Removing one of those leaves also removes a parent costing at least as much. This lower bound holds even when the two copies belong to opposite sides of the root.
+
+## Lean proof of the finite reduction
+
+Lean proves the finite objective reduction but not Theorem 1. Run `sh check.sh` with Lean 4.19.0 and Std. For all nonempty finite sets of nonnegative integer grid terminals and all nonnegative integer budgets, `Fan.integerReduction` proves both directions from a monotone lattice network budget to the scaled all-node volume threshold on two labelled cells per terminal. It allows any integer separators in the scaled unit square. Lean also checks the floor decoder and proves the four-terminal optimum. The geometry needed for a valid mesh, passage from arbitrary embedded networks to the lattice, and complexity claims remain outside the proof. See [coverage](STATUS.md).
 
 ## One-command check
 
