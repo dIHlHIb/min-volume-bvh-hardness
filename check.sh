@@ -24,7 +24,7 @@ if grep -nE '(^|[^[:alnum:]_])(sorry|admit|axiom|axioms_decl|unsafe|implemented_
     echo 'Forbidden source token' >&2
     exit 1
 fi
-set -- Fan Gap Grid Cells Rays Example
+set -- Fan Gap Grid Cells Rays Statement Continuous Mesh Faces Reduction Verifier Example
 expected=$#
 files=$(find . -type f -name '*.lean' | wc -l)
 test "$files" -eq "$expected"
@@ -49,7 +49,7 @@ awk '
 }
 NF {exit 1}
 ' log
-for name in Fan.project Fan.expand_cost Fan.lattice Fan.identity Fan.residualBound Fan.threshold Fan.decoder Fan.reduction Fan.scaled_score Fan.integerReduction Fan.valid Fan.sampleOptimal Fan.sampleBoundary Fan.sampleScore Fan.distinctRays Fan.separate; do
+for name in Fan.project Fan.expand_cost Fan.lattice Fan.identity Fan.residualBound Fan.threshold Fan.decoder Fan.reduction Fan.scaled_score Fan.integerReduction Fan.valid Fan.sampleOptimal Fan.sampleBoundary Fan.sampleScore Fan.distinctRays Fan.separate Fan.latticeEmbedded Fan.buildFan_valid Fan.faces Fan.intersections Fan.quantitativeReduction Fan.witnessSize Fan.encodedReduction; do
     grep -F "'$name' " log >/dev/null
 done
 mutate() {

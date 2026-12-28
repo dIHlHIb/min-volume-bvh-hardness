@@ -2,7 +2,10 @@
 
 **dIHlHIb** · [Paper](paper.pdf) · [TeX source](paper.tex) · [Citation](CITATION.cff)
 
-**Lean status.** Strong NP-completeness (Theorem 1) is **not** proved in Lean. Lean proves the finite objective reduction from a lattice network budget to the scaled volume threshold, with separators constrained only by coordinate bounds. Mesh validity, the passage from embedded networks to the lattice, polynomial encoding and hardness are not formalized. See [Lean proof of the finite reduction](#lean-proof-of-the-finite-reduction).
+**Lean status.** Lean checks the quantitative reduction, including the choice
+of separators, face intersections and integer size bounds. Strong
+NP-completeness still uses an external source theorem and complexity and
+geometric arguments by hand. See [formal coverage](STATUS.md).
 
 ## Question and answer
 
@@ -12,11 +15,29 @@ Problem BoundingVolumeHierarchy in [Ten Problems in Geobotics, version 2, pp. 20
 
 The proof turns shared path lengths in a directed network into sums of coordinate minima. A large integer separates consecutive lengths even after multiplying two box dimensions. Each tip of a triangulated fan produces two cells with equal boxes. Removing one of those leaves also removes a parent costing at least as much. This lower bound holds even when the two copies belong to opposite sides of the root.
 
-## Lean proof of the finite reduction
+## Lean proof of the reduction
 
-Lean proves the finite objective reduction but not Theorem 1. Run `sh check.sh` with Lean 4.19.0 and Std. For all nonempty finite sets of nonnegative integer grid terminals and all nonnegative integer budgets, `Fan.integerReduction` proves both directions from a monotone lattice network budget to the scaled all-node volume threshold on two labelled cells per terminal. It allows any integer separators in the scaled unit square. Lean also checks the floor decoder and proves the four-terminal optimum. The geometry needed for a valid mesh, passage from arbitrary embedded networks to the lattice, and complexity claims remain outside the proof. See [coverage](STATUS.md).
+Run the following from this directory with Lean 4.19.0 and Std.
 
-## One-command check
+```sh
+sh check.sh
+```
+
+[FanReduction](lean/Statement.lean) states the decision equivalence for
+nonempty lists of distinct integer terminals in the square of side U
+and budgets from zero to the sum of terminal heights.
+[quantitativeReduction](lean/Reduction.lean) constructs the scaled
+common-edge fan and proves both directions for arbitrary ordered length
+scales satisfying the displayed laws. All nodes of the tree pay volume.
+The [intersection proof](lean/Faces.lean) uses nonnegative barycentric
+weights and gives the precise common face or edge for each ordered pair.
+[encodedReduction](lean/Verifier.lean) gives the same equivalence for an
+executable tree verifier. It receives the integer labels and four vertices
+per cell, a signed threshold and a proposed tree. The [coverage notes](STATUS.md)
+separate this result from the remaining
+steps of the strong NP-completeness argument.
+
+## Independent finite tests
 
 From this directory, with Python 3.9 or later, run
 
